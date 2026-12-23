@@ -1,0 +1,51 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": true,
+      "$uid": {
+        ".write": "(auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin') || (auth != null && auth.uid === $uid && (!data.exists() ? newData.child('role').val() === 'patient' || newData.child('role').val() === 'doctor' : newData.child('role').val() === data.child('role').val())) || (!data.exists() && newData.child('role').val() === 'patient')"
+      },
+      ".indexOn": [
+        "phone"
+      ]
+    },
+    "doctors": {
+      ".read": true,
+      ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'"
+    },
+    "appointments": {
+      ".read": true,
+      ".write": true,
+      ".indexOn": [
+        "doctorId",
+        "patientId"
+      ]
+    },
+    "staff": {
+      ".read": true,
+      ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'"
+    },
+    "roles": {
+      ".read": true,
+      ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'"
+    },
+    "chats": {
+      ".read": true,
+      ".write": true
+    },
+    "medicines": {
+      ".read": true,
+      ".write": true
+    },
+    "labResults": {
+      ".read": true,
+      ".write": true
+    },
+    "settings": {
+      ".read": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'",
+      ".write": "auth != null && root.child('users/' + auth.uid + '/role').val() === 'admin'"
+    }
+  }
+}

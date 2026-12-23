@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b2b"><title>Nexoshxana | نەخۆشخانە</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script defer src="firebase.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#home"><span class="brandmark">✚</span><span>Nexo<span class="brand-light">shxana</span><small>پلاتفۆرمی تەندروستی</small></span></a>
+  <nav><a href="#home" data-i18n="home">سەرەتا</a><a href="#doctors" data-i18n="doctors">پزیشکان</a><a href="#services" data-i18n="services">خزمەتگوزاری</a></nav>
+  <div class="top-actions"><select id="language" aria-label="Language"><option value="ku">کوردی</option><option value="ar">العربية</option><option value="en">English</option></select><button class="btn btn-outline" id="loginOpen" data-i18n="login">چوونەژوورەوە</button><button class="btn btn-primary" id="signupOpen" data-i18n="signup">خۆتۆمارکردن</button><input type="color" id="themeColor" value="#0a2335" title="ڕەنگی شاشە" aria-label="ڕەنگی شاشە"><button class="btn btn-outline hidden" id="themeReset" title="ڕەنگی بنەڕەتی">↺</button><button class="btn btn-outline hidden" id="logoutBtn">چوونەدەرەوە</button><button class="menu-btn" id="menuBtn">☰</button></div>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-copy"><span class="eyebrow"><i></i><span data-i18n="eyebrow">تەندروستی لە نزیکتردایە</span></span><h1 data-i18n="heroTitle">چاودێری تەندروستیت،<br><em>بە ئاسانی و دڵنیایی.</em></h1><p data-i18n="heroText">پزیشکی گونجاو بدۆزەرەوە، چاوپێکەوتن وەربگرە و زانیارییە تەندروستییەکانت بە شێوەیەکی پارێزراو بەڕێوەببە.</p><div class="hero-actions"><button class="btn btn-primary btn-large" id="heroBook" data-i18n="bookNow">ئێستا چاوپێکەوتن وەربگرە <span>←</span></button><a class="text-link" href="#doctors" data-i18n="meetDoctors">بینینی پزیشکان</a></div><div class="hero-stats"><div><b>24/7</b><span data-i18n="support">دەستڕاگەیشتن</span></div><div><b>3</b><span data-i18n="languages">زمان</span></div><div><b>100%</b><span data-i18n="private">پاراستنی تایبەتی</span></div></div></div>
+<div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="glass-card doctor-card"><div class="doctor-avatar">⚕</div><div><b data-i18n="careTeam">تیمی پزیشکی</b><small data-i18n="careCaption">چاودێری پسپۆڕانە</small></div><span class="online-dot"></span></div><div class="glass-card appointment-card"><div class="cal-icon">▦</div><div><small data-i18n="easyBooking">حجزکردنی ئاسان</small><b data-i18n="yourHealth">تەندروستیت لە پێشەوەیە</b></div></div><div class="cross-big">✚</div><div class="hero-circle"><div class="circle-inner">✚</div></div><div class="floating-pill">✦ <span data-i18n="trustedCare">چاودێری دڵنیابەخش</span></div></div></section>
+<section class="search-strip"><div><span class="search-icon">⌕</span><div><b data-i18n="findCare">چاودێری گونجاو بدۆزەرەوە</b><small data-i18n="findCareSub">بەپێی پسپۆڕی یان ناوی پزیشک بگەڕێ</small></div></div><input id="doctorSearch" placeholder="ناوی پزیشک یان پسپۆڕی..."/><button class="btn btn-primary" id="searchBtn" data-i18n="search">گەڕان</button></section>
+<section class="section" id="doctors"><div class="section-head"><div><span class="eyebrow">NEXOSHXANA</span><h2 data-i18n="doctorsTitle">پزیشکانی بە ئەزموون</h2><p data-i18n="doctorsSub">پسپۆڕی گونجاو بۆ پێداویستییەکانت هەڵبژێرە.</p></div><button class="btn btn-outline" id="refreshDoctors" data-i18n="refresh">نوێکردنەوە</button></div><div class="doctor-grid" id="doctorList"><div class="empty-state">پەیوەندی بە داتا‌بەیسەوە دەکرێت...</div></div></section>
+<section class="section services" id="services"><div class="section-head"><div><span class="eyebrow">OUR SERVICES</span><h2 data-i18n="servicesTitle">هەموو پێداویستییەکانت لە یەک شوێن</h2></div></div><div class="service-grid"><article class="service-card"><span>▦</span><h3 data-i18n="serviceBooking">حجزکردنی چاوپێکەوتن</h3><p data-i18n="serviceBookingText">کاتێکی گونجاو لە پزیشکی دڵخوازت حجز بکە.</p></article><article class="service-card"><span>♡</span><h3 data-i18n="serviceRecords">تۆماری پزیشکی</h3><p data-i18n="serviceRecordsText">زانیاری و تۆمارە تەندروستییەکانت بە شێوەیەکی پارێزراو.</p></article><article class="service-card"><span>☏</span><h3 data-i18n="serviceChat">پەیوەندی</h3><p data-i18n="serviceChatText">پەیوەندی لەگەڵ تیمی پزیشکی لە ناو سیستەمەکەدا.</p></article></div></section>
+<section class="dashboard section hidden" id="dashboard"><div class="section-head"><div><span class="eyebrow">PERSONAL SPACE</span><h2 id="dashboardTitle">داشبۆردی نەخۆش</h2><p id="welcomeText"></p></div></div>
+<div class="dashboard-grid">
+<div class="panel" data-panel="history"><h3>چاوپێکەوتنەکانی پێشوو</h3><div id="historyList" class="stack-list"></div></div>
+<div class="panel" data-panel="book"><h3 data-i18n="myAppointments">چاوپێکەوتنەکانم</h3><div id="appointmentList" class="stack-list"></div></div>
+<div class="panel" data-panel="chat"><h3>چات لەگەڵ پرسگە</h3><div id="deskChat"></div></div>
+<div class="panel" data-panel="meds"><h3>دەرمانەکانم</h3><div id="medList" class="stack-list"></div></div>
+<div class="panel" data-panel="labs"><h3>فەحسەکانم</h3><div id="labGrid" class="lab-grid"></div></div>
+</div></section>
+</main>
+<footer><div class="brand"><span class="brandmark">✚</span><span>Nexoshxana<small data-i18n="footerText">چاودێری تەندروستی بە شێوەیەکی نوێ</small></span></div><span>© 2026 Nexoshxana</span></footer>
+<div class="modal hidden" id="authModal"><div class="modal-box"><button class="modal-close" data-close="authModal">×</button><div class="modal-head"><span class="brandmark">✚</span><h2 id="authTitle">چوونەژوورەوە</h2><p id="authHint">ناو و ژمارەی تەلەفۆنەکەت بنووسە (ئەو ناو و ژمارەیەی لە پێشوازی تۆمار کراوە)</p></div><form id="authForm"><label>ناو<input name="name" autocomplete="name" required placeholder="ناوی تەواو"></label><label>ژمارەی تەلەفۆن (وشەی نهێنی)<input name="phone" type="tel" dir="ltr" autocomplete="tel" required placeholder="07501234567"></label><button class="btn btn-primary full" id="authSubmit">چوونەژوورەوە</button><p class="switch-auth" id="switchAuth">هەژمارت نییە؟ <a href="#" id="switchMode">خۆتۆمار بکە</a></p></form></div></div>
+<div class="modal hidden" id="profileModal"><div class="modal-box profile-box"><button class="modal-close" data-close="profileModal">×</button>
+<div class="prof-head"><div class="doc-avatar" id="profPhoto">⚕</div><div><h2 id="profName"></h2><p id="profInfo" class="prof-sub"></p></div></div><p id="profBio" class="prof-sub"></p><button type="button" class="btn btn-outline full" id="profChatBtn">💬 چات لەگەڵ سکرتێر</button><div id="profChat" class="hidden"></div>
+<h3>ڕۆژەکانی هەفتە</h3><div id="dayList" class="day-list"></div>
+<div id="slotArea" class="hidden"><h3>ژمارەی چاوپێکەوتن هەڵبژێرە</h3><div id="slotGrid" class="slot-grid"></div>
+<form id="bookingForm"><label>هۆکاری سەردان<textarea name="reason" rows="2" required placeholder="بە کورتی..."></textarea></label><button class="btn btn-primary full" id="bookBtn" disabled>ژمارەیەک هەڵبژێرە</button></form></div>
+
+</div></div>
+<div class="modal hidden" id="imgModal"><div class="modal-box"><button class="modal-close" data-close="imgModal">×</button><img id="imgBig" alt="" style="width:100%;border-radius:12px;margin-top:20px"></div></div>
+<nav class="tabbar hidden" id="tabbar"><button type="button" data-tab="book"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 12v5M9.5 14.5h5"/></svg></span>چاوپێکەوتن</button><button type="button" data-tab="labs"><span><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></svg></span>پشکنین</button><button type="button" data-tab="meds"><span><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/></svg></span>دەرمان</button><button type="button" data-tab="history"><span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v4h4M12 8v5l3 2"/></svg></span>پێشوو</button><button type="button" data-tab="chat"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>چات</button></nav>
+<div id="toast" class="toast" role="status"></div>
+</body></html>
