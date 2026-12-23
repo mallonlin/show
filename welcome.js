@@ -23,6 +23,7 @@
       ${w.address || phones.length ? `<h2>پەیوەندیمان پێوە بکە</h2><address>${w.address ? `<p>${esc(w.address)}</p>` : ''}${phones.map(p => `<a dir="ltr" href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p)}</a>`).join('')}</address>` : ''}
     </div>
     <div class="wl-bar"><button type="button" class="btn btn-primary full">چوونە ناو ئەپ</button></div>`;
+    if (w.color) el.querySelectorAll('.wl-body, .wl-body *').forEach(n => (n.style.color = w.color));
     el.querySelector('button').onclick = () => { el.remove(); document.body.classList.remove('wl-open'); };
   }
 
