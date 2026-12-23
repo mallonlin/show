@@ -1,0 +1,22 @@
+body.wl-open{overflow:hidden}
+#welcome{position:fixed;inset:0;z-index:100;overflow-y:auto;background:var(--bg);color:var(--text)}
+.wl-hero{height:42vh;display:grid;place-items:center;background:var(--bg2);font-size:72px;color:var(--mint)}
+.wl-hero img{width:100%;height:100%;object-fit:cover}
+.wl-body{max-width:680px;margin:auto;padding:24px 20px 32px;line-height:1.9}
+.wl-body h1{font-size:28px;line-height:1.5;margin:0 0 8px}
+.wl-body h2{font-size:19px;margin:36px 0 14px}
+.wl-text{color:var(--muted);white-space:pre-line}
+.wl-slogans{list-style:none;padding:0;font-size:18px;font-weight:700}
+.wl-slogans li{border-inline-start:4px solid var(--mint);padding-inline-start:14px;margin:14px 0}
+.wl-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.wl-docs figure{margin:0;text-align:center}
+.wl-docs img,.wl-docs i{display:grid;place-items:center;width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:var(--bg2);font-size:40px;font-style:normal;margin-bottom:8px}
+.wl-docs small{display:block;color:var(--muted)}
+#welcome blockquote{margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+#welcome blockquote p{font-size:17px;margin:0 0 10px}
+#welcome blockquote footer{display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;color:var(--muted)}
+#welcome footer img,#welcome footer i{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-style:normal}
+#welcome address{font-style:normal}
+#welcome address a{display:block;width:fit-content;color:var(--mint);font-size:18px}
+.wl-bar{position:sticky;bottom:0;padding:12px 20px;background:var(--bg);border-top:1px solid var(--line)}
+.wl-bar .btn{display:block;width:100%;max-width:640px;margin:auto}
