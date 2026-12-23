@@ -108,10 +108,11 @@ function selectDay(btn){
 function renderSlots(){
   $('#slotGrid').innerHTML=Array.from({length:SLOTS},(_,i)=>{const n=i+1,busy=taken.has(n);
     return `<button type="button" class="slot${busy?' busy':''}${n===profSlot?' active':''}" data-n="${n}" ${busy?'disabled':''}><b>${n}</b><small>${busy?'بەردەست نییە':'بەردەستە'}</small></button>`}).join('');
-  $$('#slotGrid .slot').forEach(b=>b.onclick=()=>{profSlot=Number(b.dataset.n);renderSlots()});
+  $$('#slotGrid .slot').forEach(b=>b.onclick=()=>{profSlot=Number(b.dataset.n);renderSlots();openBooking()});
   updateBookBtn();
 }
-function updateBookBtn(){const b=$('#bookBtn');b.disabled=!profSlot;b.textContent=profSlot?`حجزکردنی ژمارە ${profSlot}`:'ژمارەیەک هەڵبژێرە'}
+function updateBookBtn(){$('#bookBtn').disabled=booking||!profSlot;if(!profSlot)closeModal('bookModal')}
+function openBooking(){$('#bookingForm').reset();$('#bookTitle').textContent=`ژمارە ${profSlot}`;openModal('bookModal')}
 function stopSlots(){if(slotRef)slotRef.off('value',slotCb);slotRef=null;taken=new Set()}
 function closeProfile(){stopSlots();docChat.close();$('#profChat').classList.add('hidden')}
 
@@ -123,7 +124,7 @@ $('#bookingForm').onsubmit=async e=>{e.preventDefault();if(booking||!me||!prof||
     /* one active number per patient for each doctor */
     const today=ymd(new Date()),mine=rows(await db.ref('appointments').orderByChild('patientId').equalTo(me.id).get());
     const has=mine.find(a=>a.doctorId===data.doctorId&&a.status!=='cancelled'&&!a.note&&(a.date||'')>=today);
-    if(has){toast(`تۆ پێشتر لای ئەم دکتۆرە سەرەت هەیە (${has.date} · ${has.time})`,true);booking=false;updateBookBtn();return}
+    if(has){toast(`تۆ پێشتر لای ئەم دکتۆرە سەرەت هەیە (${has.date} · ${has.time})`,true);closeModal('bookModal');booking=false;updateBookBtn();return}
     /* one fixed key per doctor+day+number, so two patients cannot take the same one */
     const ref=db.ref(`appointments/${prof.id}_${profDate}_${n}`),old=(await ref.get()).val();
     if(old&&old.status==='cancelled')await db.ref('appointments').push(old);
