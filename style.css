@@ -67,3 +67,18 @@ body.themed .topbar,body.themed .doctor-tile,body.themed .panel,body.themed .ser
 .tabbar button{font-size:10px;min-width:0;white-space:nowrap}
 @media(max-width:480px){.doctor-grid{grid-template-columns:repeat(2,1fr)!important}.topbar{padding:0 10px}.topbar .brand span:last-child{display:none}.top-actions{gap:5px}}
 .top-actions #themeReset:not(.hidden){display:inline-block}
+
+/* account tab + greeting */
+body{padding-bottom:110px}
+.greet{display:grid;line-height:1.3;text-align:end;padding:7px 16px;border-radius:30px;border:1px solid var(--line);background:linear-gradient(120deg,#69e0c022,#54b9db22)}
+.greet small{font-size:9px;color:var(--muted)}.greet b{font-size:13px;color:var(--mint)}
+body[data-tab=account] main>:not(#account),body[data-tab=account] footer{display:none!important}
+.account{max-width:520px;display:grid;gap:14px}.account.hidden{display:none}
+.acc-card{border:1px solid var(--line);border-radius:18px;background:#10304399;padding:6px 18px}
+.acc-user{display:flex;gap:14px;align-items:center;padding:18px}.acc-user b,.acc-user small{display:block}.acc-user small{color:var(--muted);margin-top:4px}
+.acc-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#69e0c022}
+.acc-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:13px}
+.acc-row+.acc-row{border-top:1px solid var(--line)}
+.acc-row select{background:#102d40;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:10px}
+.btn-danger{background:#f06d7a22;border:1px solid #f06d7a66;color:#ffb3bb}
+body.themed .acc-card{background:color-mix(in srgb,var(--bg) 88%,#fff)}
