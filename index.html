@@ -34,9 +34,10 @@
 <div class="prof-head"><div class="doc-avatar" id="profPhoto">⚕</div><div><h2 id="profName"></h2><p id="profInfo" class="prof-sub"></p></div></div><p id="profBio" class="prof-sub"></p><button type="button" class="btn btn-outline full" id="profChatBtn">💬 چات لەگەڵ سکرتێر</button><div id="profChat" class="hidden"></div>
 <h3>ڕۆژەکانی هەفتە</h3><div id="dayList" class="day-list"></div>
 <div id="slotArea" class="hidden"><h3>ژمارەی چاوپێکەوتن هەڵبژێرە</h3><div id="slotGrid" class="slot-grid"></div>
-<form id="bookingForm"><label>هۆکاری سەردان (ئارەزوومەندانە)<textarea name="reason" rows="2" placeholder="بە کورتی..."></textarea></label><button class="btn btn-primary full" id="bookBtn" disabled>ژمارەیەک هەڵبژێرە</button></form></div>
+</div>
 
 </div></div>
+<div class="modal hidden" id="bookModal"><div class="modal-box"><button class="modal-close" data-close="bookModal">×</button><div class="modal-head"><h2 id="bookTitle"></h2></div><form id="bookingForm"><label>هۆکاری سەردان (ئارەزوومەندانە)<textarea name="reason" rows="3" placeholder="بە کورتی..."></textarea></label><button class="btn btn-primary full" id="bookBtn">حجزی بکە</button></form></div></div>
 <div class="modal hidden" id="imgModal"><div class="modal-box"><button class="modal-close" data-close="imgModal">×</button><img id="imgBig" alt="" style="width:100%;border-radius:12px;margin-top:20px"></div></div>
 <nav class="tabbar hidden" id="tabbar"><button type="button" data-tab="book"><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 12v5M9.5 14.5h5"/></svg></span>چاوپێکەوتن</button><button type="button" data-tab="labs"><span><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3M8 15h8"/></svg></span>پشکنین</button><button type="button" data-tab="meds"><span><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M9 9l6 6"/></svg></span>دەرمان</button><button type="button" data-tab="history"><span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v4h4M12 8v5l3 2"/></svg></span>پێشوو</button><button type="button" data-tab="chat"><span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span>چات</button></nav>
 <div id="toast" class="toast" role="status"></div>
