@@ -117,14 +117,14 @@ function closeProfile(){stopSlots();docChat.close();$('#profChat').classList.add
 
 $('#bookingForm').onsubmit=async e=>{e.preventDefault();if(!me||!prof||!profDate||!profSlot)return;
   const f=e.target,n=profSlot,btn=$('#bookBtn');btn.disabled=true;
-  const data={patientId:me.id,patientName:me.name||'',doctorId:prof.id,doctorName:prof.name||'پزیشک',date:profDate,slot:n,time:'ژمارە '+n,reason:new FormData(f).get('reason'),status:'pending',createdAt:TS()};
+  const data={patientId:me.id,patientName:me.name||'',doctorId:prof.id,doctorName:prof.name||'پزیشک',date:profDate,slot:n,time:'ژمارە '+n,reason:new FormData(f).get('reason'),status:'confirmed',createdAt:TS()};
   try{
     /* one fixed key per doctor+day+number, so two patients cannot take the same one */
     const ref=db.ref(`appointments/${prof.id}_${profDate}_${n}`),old=(await ref.get()).val();
     if(old&&old.status==='cancelled')await db.ref('appointments').push(old);
     const r=await ref.transaction(cur=>(!cur||cur.status==='cancelled')?data:undefined,undefined,false);
     if(!r.committed){toast('ئەم ژمارەیە ئێستا گیرا، یەکێکی تر هەڵبژێرە',true)}
-    else{f.reset();profSlot=0;renderSlots();toast(`داواکاری چاوپێکەوتنی ژمارە ${n} نێردرا`)}
+    else{f.reset();profSlot=0;renderSlots();toast(`چاوپێکەوتنی ژمارە ${n} حجز کرا`)}
   }catch(err){toast('حجزکردن سەرکەوتوو نەبوو: '+err.message,true)}
   updateBookBtn()};
 function listenAppointments(){const r=db.ref('appointments').orderByChild('patientId').equalTo(me.id),box=$('#appointmentList');
