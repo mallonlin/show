@@ -13,11 +13,12 @@
     const quotes = docs.filter(d => d.quote);
     const phones = lines(w.phones);
     el.innerHTML = `
-    <div class="wl-hero">${img(w.image) ? `<img src="${img(w.image)}" alt="">` : '<span>✚</span>'}</div>
     <div class="wl-body">
+      <div class="wl-top"><div>
       <h1>${esc(w.title || 'بەخێربێیت بۆ نەخۆشخانە')}</h1>
       <p class="wl-text">${esc(w.text || 'تەندروستیت لای ئێمە لە پێشەوەیە.')}</p>
       <ul class="wl-slogans">${lines(w.slogans).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+      </div><div class="wl-hero">${img(w.image) ? `<img src="${img(w.image)}" alt="">` : '<span>✚</span>'}</div></div>
       ${docs.length ? `<h2>پزیشکەکانمان</h2><div class="wl-docs">${docs.map(d => `<figure>${face(d)}<figcaption><b>${esc(d.name)}</b><small>${esc(d.specialty)}</small></figcaption></figure>`).join('')}</div>` : ''}
       ${quotes.length ? `<h2>وتەی پزیشکەکان</h2>${quotes.map(d => `<blockquote><p>«${esc(d.quote)}»</p><footer>${face(d)}<span>${esc(d.name)}</span></footer></blockquote>`).join('')}` : ''}
       ${w.address || phones.length ? `<h2>پەیوەندیمان پێوە بکە</h2><address>${w.address ? `<p>${esc(w.address)}</p>` : ''}${phones.map(p => `<a dir="ltr" href="tel:${esc(p.replace(/[^\d+]/g, ''))}">${esc(p)}</a>`).join('')}</address>` : ''}
