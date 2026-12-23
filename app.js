@@ -23,7 +23,7 @@ function showAuth(mode){authMode=mode;
   /* login = phone only (no verification yet); the name is asked only on signup */
   const nameInput=$('#authForm [name=name]');nameInput.required=mode==='signup';nameInput.closest('label').classList.toggle('hidden',mode==='login');
   $('#authHint').textContent=mode==='login'?'تەنیا ژمارەی تەلەفۆنەکەت بنووسە':'ناو و ژمارەی تەلەفۆنەکەت بنووسە';$('#authTitle').textContent=mode==='login'?'چوونەژوورەوە':'دروستکردنی هەژمار';$('#authSubmit').textContent=mode==='login'?'چوونەژوورەوە':'خۆتۆمارکردن';$('#switchAuth').innerHTML=mode==='login'?'هەژمارت نییە؟ <a href="#" id="switchMode">خۆتۆمار بکە</a>':'هەژمارت هەیە؟ <a href="#" id="switchMode">بچۆ ژوورەوە</a>';openModal('authModal')}
-$('#loginOpen').onclick=()=>showAuth('login');$('#signupOpen').onclick=()=>showAuth('signup');
+$('#loginOpen').onclick=()=>showAuth('login');
 $('#heroBook').onclick=()=>me?$('#doctors').scrollIntoView({behavior:'smooth'}):showAuth('login');
 $('#switchAuth').onclick=e=>{if(e.target.id==='switchMode'){e.preventDefault();showAuth(authMode==='login'?'signup':'login')}};
 $$('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
@@ -49,11 +49,14 @@ $('#authForm').onsubmit=async e=>{
   btn.disabled=false;
 };
 function loginAs(u){me=u;localStorage.setItem('nexoPatient',u.id);closeModal('authModal');$('#authForm').reset();toast('بە سەرکەوتوویی چوویتە ژوورەوە');startSession()}
-$('#logoutBtn').onclick=()=>{closeModal('profileModal');offs.splice(0).forEach(f=>f());deskChat.close();localStorage.removeItem('nexoPatient');me=null;renderSession()};
-async function resume(){const id=localStorage.getItem('nexoPatient');if(!id)return;try{const s=await db.ref('users/'+id).get();if(s.exists()&&(s.val().role||'patient')==='patient'){me={id,...s.val()};startSession()}else localStorage.removeItem('nexoPatient')}catch{}}
-function renderSession(){const on=!!me;$('#loginOpen').classList.toggle('hidden',on);$('#signupOpen').classList.toggle('hidden',on);$('#dashboard').classList.toggle('hidden',!on);$('#tabbar').classList.toggle('hidden',!on);$('#logoutBtn').classList.toggle('hidden',!on);document.body.classList.toggle('app',on);if(on)$('#welcomeText').textContent=`بەخێربێیت، ${me.name||''}`}
-function setTab(t){document.body.dataset.tab=t;$$('#tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));window.scrollTo({top:0})}
-$$('#tabbar button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('#logoutBtn').onclick=()=>{closeModal('profileModal');offs.splice(0).forEach(f=>f());deskChat.close();localStorage.removeItem('nexoPatient');me=null;setTab('book');renderSession();showAuth('login')};
+async function resume(){const id=localStorage.getItem('nexoPatient');if(!id){showAuth('login');return}try{const s=await db.ref('users/'+id).get();if(s.exists()&&(s.val().role||'patient')==='patient'){me={id,...s.val()};startSession()}else{localStorage.removeItem('nexoPatient');showAuth('login')}}catch{}}
+function renderSession(){const on=!!me;
+  $('#loginOpen').classList.toggle('hidden',on);$('#logoutBtn').classList.toggle('hidden',!on);$('#greet').classList.toggle('hidden',!on);
+  $('#dashboard').classList.toggle('hidden',!on);document.body.classList.toggle('app',on);
+  $('#greetName').textContent=on?me.name||'':'';$('#accName').textContent=on?me.name||'':'میوان';$('#accPhone').textContent=on?me.phone||'':''}
+function setTab(t){document.body.dataset.tab=t;$('#account').classList.toggle('hidden',t!=='account');$$('#tabbar button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));window.scrollTo({top:0})}
+$$('#tabbar button').forEach(b=>b.onclick=()=>{const t=b.dataset.tab;if(!me&&t!=='book'&&t!=='account')return showAuth('login');setTab(t)});
 function startSession(){setTab('book');renderSession();listenAppointments();listenMeds();listenLabs();deskChat.open('reception')}
 
 /* ---------- Doctors ---------- */
@@ -175,4 +178,4 @@ $('#themeColor').oninput=e=>setTheme(e.target.value);$('#themeReset').onclick=()
 setTheme(localStorage.getItem('nexoTheme'));
 
 $('#menuBtn').onclick=()=>document.querySelector('.topbar nav').classList.toggle('nav-open');
-loadDoctors();resume();
+setTab('book');renderSession();loadDoctors();resume();
