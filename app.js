@@ -1,4 +1,3 @@
-
 let me=null, authMode='login', doctorsCache=[];
 const offs=[];
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -19,8 +18,11 @@ function toast(msg,bad=false){const t=$('#toast');t.textContent=msg;t.classList.
 function setLanguage(lang){const t=translations[lang]||translations.ku;document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';$$('[data-i18n]').forEach(el=>{const v=t[el.dataset.i18n];if(v)el.innerHTML=v});localStorage.setItem('nexoLang',lang)}
 const openModal=id=>$('#'+id).classList.remove('hidden'), closeModal=id=>{$('#'+id).classList.add('hidden');if(id==='profileModal')closeProfile()};
 
-/* ---------- Login: name + phone, checked against users/ (created by reception or by self-signup) ---------- */
-function showAuth(mode){authMode=mode;$('#authTitle').textContent=mode==='login'?'چوونەژوورەوە':'دروستکردنی هەژمار';$('#authSubmit').textContent=mode==='login'?'چوونەژوورەوە':'خۆتۆمارکردن';$('#switchAuth').innerHTML=mode==='login'?'هەژمارت نییە؟ <a href="#" id="switchMode">خۆتۆمار بکە</a>':'هەژمارت هەیە؟ <a href="#" id="switchMode">بچۆ ژوورەوە</a>';openModal('authModal')}
+/* ---------- Login: phone only; signup: name + phone, checked against users/ (created by reception or by self-signup) ---------- */
+function showAuth(mode){authMode=mode;
+  /* login = phone only (no verification yet); the name is asked only on signup */
+  const nameInput=$('#authForm [name=name]');nameInput.required=mode==='signup';nameInput.closest('label').classList.toggle('hidden',mode==='login');
+  $('#authHint').textContent=mode==='login'?'تەنیا ژمارەی تەلەفۆنەکەت بنووسە':'ناو و ژمارەی تەلەفۆنەکەت بنووسە';$('#authTitle').textContent=mode==='login'?'چوونەژوورەوە':'دروستکردنی هەژمار';$('#authSubmit').textContent=mode==='login'?'چوونەژوورەوە':'خۆتۆمارکردن';$('#switchAuth').innerHTML=mode==='login'?'هەژمارت نییە؟ <a href="#" id="switchMode">خۆتۆمار بکە</a>':'هەژمارت هەیە؟ <a href="#" id="switchMode">بچۆ ژوورەوە</a>';openModal('authModal')}
 $('#loginOpen').onclick=()=>showAuth('login');$('#signupOpen').onclick=()=>showAuth('signup');
 $('#heroBook').onclick=()=>me?$('#doctors').scrollIntoView({behavior:'smooth'}):showAuth('login');
 $('#switchAuth').onclick=e=>{if(e.target.id==='switchMode'){e.preventDefault();showAuth(authMode==='login'?'signup':'login')}};
@@ -34,8 +36,9 @@ $('#authForm').onsubmit=async e=>{
   try{
     const found=rows(await db.ref('users').orderByChild('phone').equalTo(phone).get()).filter(u=>(u.role||'patient')==='patient');
     if(authMode==='login'){
-      const u=found.find(x=>norm(x.name)===norm(name));
-      if(!u)return toast(found.length?'ناوەکە لەگەڵ ئەم ژمارەیە ناگونجێت.':'ئەم نەخۆشە نەدۆزرایەوە. لە پێشوازی تۆمار بکرێ یان خۆتۆمار بکە.',true);
+      if(found.length>1)return toast('ئەم ژمارەیە بۆ زیاتر لە نەخۆشێک تۆمار کراوە، سەردانی پێشوازی بکە.',true);
+      const u=found[0];
+      if(!u)return toast('ئەم ژمارەیە نەدۆزرایەوە. لە پێشوازی تۆمار بکرێ یان خۆتۆمار بکە.',true);
       loginAs(u);
     }else{
       if(found.length)return toast('ئەم ژمارەیە پێشتر تۆمار کراوە، بچۆ ژوورەوە.',true);
