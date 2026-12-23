@@ -115,10 +115,15 @@ function updateBookBtn(){const b=$('#bookBtn');b.disabled=!profSlot;b.textConten
 function stopSlots(){if(slotRef)slotRef.off('value',slotCb);slotRef=null;taken=new Set()}
 function closeProfile(){stopSlots();docChat.close();$('#profChat').classList.add('hidden')}
 
-$('#bookingForm').onsubmit=async e=>{e.preventDefault();if(!me||!prof||!profDate||!profSlot)return;
+let booking=false;
+$('#bookingForm').onsubmit=async e=>{e.preventDefault();if(booking||!me||!prof||!profDate||!profSlot)return;booking=true;
   const f=e.target,n=profSlot,btn=$('#bookBtn');btn.disabled=true;
   const data={patientId:me.id,patientName:me.name||'',doctorId:prof.id,doctorName:prof.name||'پزیشک',date:profDate,slot:n,time:'ژمارە '+n,reason:new FormData(f).get('reason'),status:'confirmed',createdAt:TS()};
   try{
+    /* one active number per patient for each doctor */
+    const today=ymd(new Date()),mine=rows(await db.ref('appointments').orderByChild('patientId').equalTo(me.id).get());
+    const has=mine.find(a=>a.doctorId===data.doctorId&&a.status!=='cancelled'&&!a.note&&(a.date||'')>=today);
+    if(has){toast(`تۆ پێشتر لای ئەم دکتۆرە سەرەت هەیە (${has.date} · ${has.time})`,true);booking=false;updateBookBtn();return}
     /* one fixed key per doctor+day+number, so two patients cannot take the same one */
     const ref=db.ref(`appointments/${prof.id}_${profDate}_${n}`),old=(await ref.get()).val();
     if(old&&old.status==='cancelled')await db.ref('appointments').push(old);
@@ -126,7 +131,7 @@ $('#bookingForm').onsubmit=async e=>{e.preventDefault();if(!me||!prof||!profDate
     if(!r.committed){toast('ئەم ژمارەیە ئێستا گیرا، یەکێکی تر هەڵبژێرە',true)}
     else{f.reset();profSlot=0;renderSlots();toast(`چاوپێکەوتنی ژمارە ${n} حجز کرا`)}
   }catch(err){toast('حجزکردن سەرکەوتوو نەبوو: '+err.message,true)}
-  updateBookBtn()};
+  booking=false;updateBookBtn()};
 function listenAppointments(){const r=db.ref('appointments').orderByChild('patientId').equalTo(me.id),box=$('#appointmentList');
   const cb=r.on('value',s=>{const l=rows(s).sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')));
     const today=ymd(new Date()),past=l.filter(a=>(a.date||'')<today||a.status==='cancelled'||a.note),next=l.filter(a=>!past.includes(a));
